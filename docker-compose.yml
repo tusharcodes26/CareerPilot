@@ -1,0 +1,60 @@
+services:
+
+  db:
+    image: pgvector/pgvector:pg18-trixie
+    container_name: careerpilot-db
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: careerpilot
+      POSTGRES_DB: careerpilot
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - careerpilot_data:/var/lib/postgresql
+
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d careerpilot" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: careerpilot-api
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:careerpilot@db:5432/careerpilot
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://127.0.0.1:8000
+
+    container_name: careerpilot-web
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - api
+
+    restart: unless-stopped
+
+volumes:
+  careerpilot_data:

@@ -1,0 +1,34 @@
+[
+    {
+        "query": "Remote AI internship using Python, LLMs and RAG",
+        "relevant_job_ids": [
+            1,
+            3
+        ]
+    },
+    {
+        "query": "Java Spring Boot backend internship with PostgreSQL",
+        "relevant_job_ids": [
+            5
+        ]
+    },
+    {
+        "query": "Remote full stack internship using React and Node.js",
+        "relevant_job_ids": [
+            7
+        ]
+    },
+    {
+        "query": "Machine learning internship using Python and data processing",
+        "relevant_job_ids": [
+            6
+        ]
+    },
+    {
+        "query": "Backend software engineering internship using APIs, SQL and Docker",
+        "relevant_job_ids": [
+            4,
+            5
+        ]
+    }
+]

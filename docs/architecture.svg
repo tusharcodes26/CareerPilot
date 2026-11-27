@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="CareerPilot AI System Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="reactGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="apiGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="aiGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="recGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#1f1610"/>
+    </linearGradient>
+    <linearGradient id="dbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font: 700 24px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #f8fafc; }
+    .subtitle { font: 400 13px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+    .layer-tag { font: 700 11px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 1.4px; }
+    .card-title { font: 700 15px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #f1f5f9; }
+    .card-text { font: 400 12px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #cbd5e1; }
+    .mono { font: 600 11.5px 'Consolas', 'Courier New', monospace; fill: #e2e8f0; }
+    .pill-text { font: 600 11px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+    .flow-label { font: 600 11px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1200" height="760" fill="url(#bgGrad)" rx="16"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="260" x2="1200" y2="260"/>
+    <line x1="0" y1="440" x2="1200" y2="440"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+  </g>
+
+  <!-- Header -->
+  <text x="48" y="48" class="title">CareerPilot AI — System Architecture</text>
+  <text x="48" y="72" class="subtitle">End-to-end flow: React Frontend → FastAPI → Gemini / LangGraph Agent → Semantic Retrieval &amp; Hybrid Recommender → PostgreSQL + pgvector</text>
+
+  <!-- Tech badges top right -->
+  <g transform="translate(810, 32)">
+    <rect x="0" y="0" width="90" height="26" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="45" y="17" text-anchor="middle" class="pill-text">React 19</text>
+    <rect x="98" y="0" width="84" height="26" rx="13" fill="#1e293b" stroke="#34d399" stroke-width="1"/>
+    <text x="140" y="17" text-anchor="middle" class="pill-text">FastAPI</text>
+    <rect x="190" y="0" width="98" height="26" rx="13" fill="#1e293b" stroke="#c084fc" stroke-width="1"/>
+    <text x="239" y="17" text-anchor="middle" class="pill-text">LangGraph</text>
+    <rect x="296" y="0" width="82" height="26" rx="13" fill="#1e293b" stroke="#60a5fa" stroke-width="1"/>
+    <text x="337" y="17" text-anchor="middle" class="pill-text">pgvector</text>
+  </g>
+
+  <!-- 1. REACT FRONTEND -->
+  <g transform="translate(48, 106)" filter="url(#shadow)">
+    <rect width="1104" height="104" rx="14" fill="url(#reactGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="20" y="24" class="layer-tag" fill="#38bdf8">1. PRESENTATION LAYER — REACT 19 + VITE + NGINX (PORT 3000 / 5173)</text>
+
+    <g transform="translate(20, 38)">
+      <rect width="248" height="50" rx="8" fill="#0f172a" stroke="#1e40af"/>
+      <text x="14" y="20" class="card-title">Dashboard</text>
+      <text x="14" y="38" class="card-text">Candidate snapshot &amp; top matches</text>
+
+      <rect x="272" y="0" width="248" height="50" rx="8" fill="#0f172a" stroke="#1e40af"/>
+      <text x="286" y="20" class="card-title">Discover Jobs</text>
+      <text x="286" y="38" class="card-text">Natural-language semantic search</text>
+
+      <rect x="544" y="0" width="256" height="50" rx="8" fill="#0f172a" stroke="#1e40af"/>
+      <text x="558" y="20" class="card-title">Resume Intelligence</text>
+      <text x="558" y="38" class="card-text">PDF upload → structured AI profile</text>
+
+      <rect x="824" y="0" width="240" height="50" rx="8" fill="#0f172a" stroke="#1e40af"/>
+      <text x="838" y="20" class="card-title">Career Copilot</text>
+      <text x="838" y="38" class="card-text">Stateful conversational career agent</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="600" y1="210" x2="600" y2="250" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="470" y="218" width="260" height="20" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="600" y="232" text-anchor="middle" class="flow-label">Axios REST / Multipart PDF (CORS enabled)</text>
+
+  <!-- 2. FASTAPI BACKEND -->
+  <g transform="translate(48, 254)" filter="url(#shadow)">
+    <rect width="1104" height="96" rx="14" fill="url(#apiGrad)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="20" y="24" class="layer-tag" fill="#34d399">2. API GATEWAY &amp; VALIDATION — FASTAPI + PYDANTIC V2 (PORT 8000)</text>
+
+    <g transform="translate(20, 38)">
+      <rect width="196" height="44" rx="8" fill="#0f172a" stroke="#065f46"/>
+      <text x="98" y="19" text-anchor="middle" class="mono">/candidates &amp; /jobs</text>
+      <text x="98" y="35" text-anchor="middle" class="card-text">CRUD + /ingestion/jobs</text>
+
+      <rect x="216" y="0" width="212" height="44" rx="8" fill="#0f172a" stroke="#065f46"/>
+      <text x="322" y="19" text-anchor="middle" class="mono">/resumes/analyze</text>
+      <text x="322" y="35" text-anchor="middle" class="card-text">PDF check (5MB) + pypdf</text>
+
+      <rect x="448" y="0" width="204" height="44" rx="8" fill="#0f172a" stroke="#065f46"/>
+      <text x="550" y="19" text-anchor="middle" class="mono">/search/jobs</text>
+      <text x="550" y="35" text-anchor="middle" class="card-text">Semantic query + limit</text>
+
+      <rect x="672" y="0" width="204" height="44" rx="8" fill="#0f172a" stroke="#065f46"/>
+      <text x="774" y="19" text-anchor="middle" class="mono">/recommendations</text>
+      <text x="774" y="35" text-anchor="middle" class="card-text">Hybrid ranked matches</text>
+
+      <rect x="896" y="0" width="168" height="44" rx="8" fill="#0f172a" stroke="#065f46"/>
+      <text x="980" y="19" text-anchor="middle" class="mono">/agent/chat</text>
+      <text x="980" y="35" text-anchor="middle" class="card-text">Session thread_id</text>
+    </g>
+  </g>
+
+  <!-- Arrows 2 -> 3 (left & right) -->
+  <line x1="310" y1="350" x2="310" y2="394" stroke="#c084fc" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <line x1="880" y1="350" x2="880" y2="394" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <text x="324" y="376" class="flow-label">LLM extraction &amp; agent reasoning</text>
+  <text x="894" y="376" class="flow-label">Direct search, ingestion &amp; ranking</text>
+
+  <!-- 3A. GEMINI + LANGGRAPH -->
+  <g transform="translate(48, 398)" filter="url(#shadow)">
+    <rect width="536" height="176" rx="14" fill="url(#aiGrad)" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="20" y="24" class="layer-tag" fill="#c084fc">3A. AI INTELLIGENCE — GEMINI &amp; LANGGRAPH</text>
+
+    <rect x="20" y="38" width="242" height="122" rx="10" fill="#0f172a" stroke="#6b21a8"/>
+    <text x="34" y="60" class="card-title">Resume Intelligence</text>
+    <text x="34" y="80" class="card-text">• pypdf text extraction</text>
+    <text x="34" y="99" class="card-text">• google-genai structured output</text>
+    <text x="34" y="118" class="card-text">• ResumeProfile Pydantic schema</text>
+    <text x="34" y="137" class="card-text">• Skills, experience &amp; roles saved</text>
+
+    <rect x="274" y="38" width="242" height="122" rx="10" fill="#0f172a" stroke="#6b21a8"/>
+    <text x="288" y="60" class="card-title">LangGraph ReAct Copilot</text>
+    <text x="288" y="80" class="card-text">• ChatGoogleGenerativeAI</text>
+    <text x="288" y="99" class="card-text">• InMemorySaver (thread_id)</text>
+    <text x="288" y="118" class="card-text">• Tool: search_jobs</text>
+    <text x="288" y="137" class="card-text">• Tools: recommendations, profile</text>
+  </g>
+
+  <!-- Arrow 3A -> 3B (Tool calls) -->
+  <line x1="584" y1="486" x2="624" y2="486" stroke="#c084fc" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <text x="604" y="476" text-anchor="middle" class="flow-label">Tools</text>
+
+  <!-- 3B. RETRIEVAL & HYBRID RECOMMENDER -->
+  <g transform="translate(628, 398)" filter="url(#shadow)">
+    <rect width="524" height="176" rx="14" fill="url(#recGrad)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="20" y="24" class="layer-tag" fill="#fbbf24">3B. RETRIEVAL &amp; HYBRID RECOMMENDER ENGINE</text>
+
+    <rect x="20" y="38" width="234" height="122" rx="10" fill="#0f172a" stroke="#92400e"/>
+    <text x="34" y="60" class="card-title">Embedding &amp; Retrieval</text>
+    <text x="34" y="80" class="card-text">• all-MiniLM-L6-v2 (384-d)</text>
+    <text x="34" y="99" class="card-text">• L2-normalized vectors</text>
+    <text x="34" y="118" class="card-text">• Cosine distance retrieval</text>
+    <text x="34" y="137" class="card-text">• Top-50 candidate recall pool</text>
+
+    <rect x="266" y="38" width="238" height="122" rx="10" fill="#0f172a" stroke="#92400e"/>
+    <text x="280" y="60" class="card-title">Hybrid Re-Ranking</text>
+    <text x="280" y="80" class="mono">0.45 × Semantic Similarity</text>
+    <text x="280" y="99" class="mono">0.30 × Aliased Skill Overlap</text>
+    <text x="280" y="118" class="mono">0.15 × Role Alignment</text>
+    <text x="280" y="137" class="mono">0.10 × Location + Explainability</text>
+  </g>
+
+  <!-- Arrows 3A/3B -> 4 -->
+  <line x1="310" y1="574" x2="310" y2="622" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <line x1="880" y1="574" x2="880" y2="622" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="324" y="602" class="flow-label">SQLAlchemy ORM: read/update candidate profile</text>
+  <text x="894" y="602" class="flow-label">pgvector cosine_distance(&lt;=&gt;) &amp; job queries</text>
+
+  <!-- 4. POSTGRESQL + PGVECTOR -->
+  <g transform="translate(48, 626)" filter="url(#shadow)">
+    <rect width="1104" height="106" rx="14" fill="url(#dbGrad)" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="20" y="24" class="layer-tag" fill="#60a5fa">4. PERSISTENCE &amp; VECTOR STORAGE — POSTGRESQL 18 + PGVECTOR (PORT 5433 / 5432)</text>
+
+    <rect x="20" y="38" width="522" height="54" rx="10" fill="#0f172a" stroke="#1d4ed8"/>
+    <text x="36" y="59" class="card-title">jobs table</text>
+    <text x="36" y="78" class="mono">id, title, company, location, description, skills, experience_level, job_type, embedding Vector(384)</text>
+
+    <rect x="562" y="38" width="522" height="54" rx="10" fill="#0f172a" stroke="#1d4ed8"/>
+    <text x="578" y="59" class="card-title">candidates table</text>
+    <text x="578" y="78" class="mono">id, name, email, skills, experience, preferred_role, preferred_location, resume_profile JSON</text>
+  </g>
+</svg>
